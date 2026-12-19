@@ -1,0 +1,12 @@
+[package]
+license = "Apache-2.0"
+name = "openvta-memory"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "OpenVTA P0 memory budget and offload planning (pure arithmetic, no allocation)"
+
+[lib]
+name = "openvta_memory"
+path = "src/lib.rs"

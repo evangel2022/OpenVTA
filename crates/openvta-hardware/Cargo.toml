@@ -1,0 +1,16 @@
+[package]
+license = "Apache-2.0"
+name = "openvta-hardware"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "OpenVTA P0 read-only hardware audit (Windows CIM/WMI via PowerShell + nvidia-smi)"
+
+[lib]
+name = "openvta_hardware"
+path = "src/lib.rs"
+
+[[bin]]
+name = "openvta-hardware-probe"
+path = "src/bin/openvta-hardware-probe.rs"

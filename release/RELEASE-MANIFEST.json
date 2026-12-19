@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "project": "OpenVTA",
+  "release": "v0.1.0",
+  "task": "OPENVTA-FINAL-RELEASE-001",
+  "license": "Apache-2.0",
+  "generated_at": "2026-12-19T11:27:10.415330+08:00",
+  "note": "Final public release tree = frozen P5 public payload source/docs/assets (P5 PUBLIC-MANIFEST.json, SHA256SUMS.txt and scripts/verify_manifest.py are superseded/removed in the release layer) + Apache-2.0 LICENSE/NOTICE/THIRD-PARTY-NOTICES + release notes/manifest + CI checks. P5 public/ remains immutable and is not modified. Text files normalized to LF; .gitattributes enforces LF. Internal audit/verification/evidence and model weights are not included.",
+  "file_count": 92,
+  "total_bytes": 6636587,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 197,
+      "sha256": "bc28f0ca35ff6da27ec1912868d23fef44169bc014d49667ae93827d06e75184"
+    },
+    {
+      "path": ".github/workflows/release-checks.yml",
+      "bytes": 559,
+      "sha256": "b544ae921988e6a8a18c7c3eb1a7473056f1defd8ac539c456a6099d35c9cbaa"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 205,
+      "sha256": "53107a61c51be4bb35c0361c6aaf62883615194d439dc1023857c60a88c93b4b"
+    },
+    {
+      "path": "assets/architecture.png",
+      "bytes": 174807,
+      "sha256": "03b7566a3d386b2d3049256931a76bba1cf06ab7b38cbf39fa4c6c9c57edb962"
+    },
+    {
+      "path": "assets/demo-preview.gif",
+      "bytes": 4108444,
+      "sha256": "ad4706e262e5d970c5d45530e6ec391eb5eebb00f4569f510c62c39d7a3b01c6"
+    },
+    {
+      "path": "assets/hero.png",
+      "bytes": 1119818,
+      "sha256": "5a9b95bd9b1cfca8378e8f57541be9e822034832e6cbf5871468462153306cfc"
+    },
+    {
+      "path": "assets/memory-comparison.png",
+      "bytes": 95465,
+      "sha256": "1ea662195c04ac4224d0b1eddb1ebaae17a448047f9dcd9eae07c487243351ab"
+    },
+    {
+      "path": "assets/screenshots/oom-recovery.png",
+      "bytes": 77669,
+      "sha256": "c3b35b0e3738c2d0f4502ea1d07159e2ea6c4144fd4d3a91ae17a56930c61a55"
+    },
+    {
+      "path": "assets/screenshots/run-summary.png",
+      "bytes": 68063,
+      "sha256": "f664c8d03e58a0334384e3c7be04bf25fe4eeff4d721c3167db5f59a2f7d6a79"
+    },
+    {
+      "path": "assets/screenshots/ten-runs.png",
+      "bytes": 65817,
+      "sha256": "c3f53f4d73406b173e4407aa2d7e62b8b37db4555cbf344ec43009adce277ea8"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 407,
+      "sha256": "b2c5724b8ebc263e70a2943ed7b4ef6de7def450576184b55abe35b833d7c61c"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 430,
+      "sha256": "e337bb4f088167e51e98ae14d782701a24f439ebc1d298928a25124751944d95"
+    },
+    {
+      "path": "configs/models/cogvideox-2b.json",
+      "bytes": 2813,
+      "sha256": "a9545800138a50b1b6384ed725f508440fa1ca125e3aadff744cb26683a725da"
+    },
+    {
+      "path": "configs/models/ltx-video-2b-distilled.json",
+      "bytes": 3475,
+      "sha256": "a9c8faa10be473843aba2e925415cc13cd31dac94264546cbef0a513848eb568"
+    },
+    {
+      "path": "configs/runtime/rtx5050-8gb.json",
+      "bytes": 1665,
+      "sha256": "e45466ee856c6ef6c5c449440e6b0e4021c8d5a73ef4f12a0a9838db2955e938"
+    },
+    {
+      "path": "crates/openvta-core/Cargo.toml",
+      "bytes": 429,
+      "sha256": "316915951d0bd7965f8943c85b4305aa34881936f696798fd0bcbc6d4fb48756"
+    },
+    {
+      "path": "crates/openvta-core/src/benchmark.rs",
+      "bytes": 27278,
+      "sha256": "a377d06626977a51454815ba9273a942a5c0f3f721085c5ccc4b7c8b93979c07"
+    },
+    {
+      "path": "crates/openvta-core/src/lib.rs",
+      "bytes": 1827,
+      "sha256": "90f9eb5fa2c17ca7c74bf6822c4406e3fc00fe51c8f4342d7a0337dccdf0e4a3"
+    },
+    {
+      "path": "crates/openvta-core/src/model.rs",
+      "bytes": 18835,
+      "sha256": "1c5b755a83dea74498147596075e25aab991209d5a431a36d9d904cfd295e477"
+    },
+    {
+      "path": "crates/openvta-core/src/runtime.rs",
+      "bytes": 38977,
+      "sha256": "7791a320ad0428c94ecb70b012f99b5f6febfb438faddf07ba5e48793ade9f4e"
+    },
+    {
+      "path": "crates/openvta-core/tests/runtime_integration.rs",
+      "bytes": 47111,
+      "sha256": "042ec54a5cd43792a57f50e64cc71b571d899e0acf97a62453f33c4f2d0a3680"
+    },
+    {
+      "path": "crates/openvta-hardware/Cargo.toml",
+      "bytes": 390,
+      "sha256": "495aecece457754a85579ff355b82d227889a5e03361bec65861537bdbaf1224"
+    },
+    {
+      "path": "crates/openvta-hardware/src/bin/openvta-hardware-probe.rs",
+      "bytes": 762,
+      "sha256": "1bccc82cc7b41bbce3c2437c29742e60a483fd59b3f086578812cf99ea02cb68"
+    },
+    {
+      "path": "crates/openvta-hardware/src/encoding.rs",
+      "bytes": 6880,
+      "sha256": "9ed2b5afb7d7ee4bd8ac155a120adde7d659ee155b5029146747be5c9611d272"
+    },
+    {
+      "path": "crates/openvta-hardware/src/json.rs",
+      "bytes": 18713,
+      "sha256": "7c665e08839ae938c24f488ca1aa7e719140770ca3833bc9a77c347503de66a0"
+    },
+    {
+      "path": "crates/openvta-hardware/src/lib.rs",
+      "bytes": 18682,
+      "sha256": "664abe9cd5a77e78c60d496826f1c095c8986d3b58a33efa7604cc20e25cd158"
+    },
+    {
+      "path": "crates/openvta-hardware/src/parse.rs",
+      "bytes": 24087,
+      "sha256": "1fe5b52c43f650a394a1e887f466b7c4f8e52fbb9ca1ae54e4e20c4f2b52b1b2"
+    },
+    {
+      "path": "crates/openvta-hardware/src/windows.rs",
+      "bytes": 12713,
+      "sha256": "23511eaec1129723220536a9813dd3ecf48bc7b5a8144fd21be878c9cb96eddf"
+    },
+    {
+      "path": "crates/openvta-hardware/tests/hardware_detection.rs",
+      "bytes": 9001,
+      "sha256": "512ca94b619593c2dcec81c2ff7f155648815bfe396be9f651f66aca023eccc8"
+    },
+    {
+      "path": "crates/openvta-memory/Cargo.toml",
+      "bytes": 299,
+      "sha256": "69cdaa424bc1704548a796bf8df9267e1400a81004e8313ff42eb30baf4cd48d"
+    },
+    {
+      "path": "crates/openvta-memory/src/lib.rs",
+      "bytes": 38431,
+      "sha256": "bfde169a7508037fc0f55b714c468c3a8241fc2e67b42711701641ad2f61de6a"
+    },
+    {
+      "path": "crates/openvta-scheduler/Cargo.toml",
+      "bytes": 273,
+      "sha256": "6df64c36af208d8024878600332c2cbbf9a7362df34f5b14d3c443696295b03f"
+    },
+    {
+      "path": "crates/openvta-scheduler/src/lib.rs",
+      "bytes": 20402,
+      "sha256": "b49576ee9eb651ae3c4661b0ca3dc0ec4e49ddc558337c0118ff18b62b1bb7a0"
+    },
+    {
+      "path": "docs/INSTALLATION.md",
+      "bytes": 20939,
+      "sha256": "09f6df4c6a332c9745dfbd770cee21f03aeb05f1ac766dbf4c5a21cbe95aa9c6"
+    },
+    {
+      "path": "docs/INSTALLATION.zh-CN.md",
+      "bytes": 19707,
+      "sha256": "76b3ff4a5708fcbcc5fec56779ba4a0bc3431710c2b9fa13049a75b6c654bd39"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "LICENSE-NOTICE.md",
+      "bytes": 2162,
+      "sha256": "c17d8643013239afbc388c9d3bb303374cc6bc3090433cf30604ef2c90b6cebb"
+    },
+    {
+      "path": "native/CMakeLists.txt",
+      "bytes": 3204,
+      "sha256": "c7db9ef9832db47397a41d27ea66bb9344b320b20bad800bc953943b69346101"
+    },
+    {
+      "path": "native/include/openvta/native.h",
+      "bytes": 4757,
+      "sha256": "208ff12d231d8ec41e13d5f1994cff56977864fb488a9125641dce9212267542"
+    },
+    {
+      "path": "native/src/native.cpp",
+      "bytes": 2587,
+      "sha256": "3e777d81db1818712eac322c17b34aa1d513cae82abae2cba137cddd0dcdcd1e"
+    },
+    {
+      "path": "native/tests/native_smoke_test.cpp",
+      "bytes": 8926,
+      "sha256": "194f3b48b8d0b1d58b24fc1e173bc7117a5d21fcafde5bad7a4b1a7944641915"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 790,
+      "sha256": "f50251d613be69ff133300de2fc901bf6ca4301de49d17c42131a9347e077dda"
+    },
+    {
+      "path": "p1/configs/panda-prompt.txt",
+      "bytes": 589,
+      "sha256": "07f0813b580966129bf2973e701c8a61d272ee86c54db25b069698b717aef4b4"
+    },
+    {
+      "path": "p2/openvta_p2/__init__.py",
+      "bytes": 931,
+      "sha256": "500a61801dec22daa6f249bf829fa8422aa8333bfae511f4a691ca736b77f07e"
+    },
+    {
+      "path": "p2/openvta_p2/accelerator.py",
+      "bytes": 2223,
+      "sha256": "9126b420498916c50a72a7e29c740dc60d2452caa96b5cf9d83268edeebfd159"
+    },
+    {
+      "path": "p2/openvta_p2/memory.py",
+      "bytes": 12500,
+      "sha256": "108b7a90944a6ceeed14bd267aea55b876b319c13795ed85af5f20a5ed496e87"
+    },
+    {
+      "path": "p2/openvta_p2/offload.py",
+      "bytes": 7633,
+      "sha256": "184da5b7b0da7e566ea5dde58f69eaa3605c92bf195a5fdf791253c4a0e481ce"
+    },
+    {
+      "path": "p2/openvta_p2/prefetch.py",
+      "bytes": 12218,
+      "sha256": "409862bf8228ec4a4543d91ecdd04933295ccbca54053a9922a1fc71cc88cef0"
+    },
+    {
+      "path": "p2/openvta_p2/runtime.py",
+      "bytes": 40258,
+      "sha256": "0a585ca794f655f842bc9a8a68dc6c2017b202c731d66c8e932ad7e29ee83d65"
+    },
+    {
+      "path": "p2/openvta_p2/scheduler.py",
+      "bytes": 9921,
+      "sha256": "bee395505a64c5377b7ed2e623ea2b2263c8bae9ebd6017d875a54abe41493b5"
+    },
+    {
+      "path": "p2/openvta_p2/workers.py",
+      "bytes": 2913,
+      "sha256": "9324f21b36ebd7f6029fdef6e185eeee01c666e813a7ba8847be90817352e430"
+    },
+    {
+      "path": "p4/configs/prompts/prompt1.txt",
+      "bytes": 434,
+      "sha256": "cad66506ea30d1cf060331c4e42463336857f92ae3c2f36306eb4faefb7ac287"
+    },
+    {
+      "path": "p4/configs/prompts/prompt2.txt",
+      "bytes": 397,
+      "sha256": "751a057c924d48b1832aaef706b829692215530dc369460d7e0e3c08a1bc0b37"
+    },
+    {
+      "path": "p4/configs/prompts.json",
+      "bytes": 1488,
+      "sha256": "3623c046cd4ebe0e59a0110a3505afbf68bc9cede98b2afa52121cade6c1b32d"
+    },
+    {
+      "path": "p4/experiments/run_p4.py",
+      "bytes": 12716,
+      "sha256": "86b7043531a5eb08907d5d535f77ba5450a7fce83f15e02ed1393af54fb8bf2b"
+    },
+    {
+      "path": "p4/openvta_p4/__init__.py",
+      "bytes": 783,
+      "sha256": "19c5546ff5d09caa4915bb5f4c7286d1568c0baa43a8d83e1f32db50416a84a2"
+    },
+    {
+      "path": "p4/openvta_p4/dynamic_memory.py",
+      "bytes": 10137,
+      "sha256": "aa29f0ae640df200ac344c02c041db6643de84dc170e09af4e2fb765d8c1d56c"
+    },
+    {
+      "path": "p4/openvta_p4/environment.py",
+      "bytes": 7400,
+      "sha256": "2fb326b8a262b1e4ba889bd66a17f47caa482c737f588081f7fbcb6940b51f58"
+    },
+    {
+      "path": "p4/openvta_p4/memory_budget.py",
+      "bytes": 13701,
+      "sha256": "0220a78c17784e38525bd3d14efc58205d85e4661d9c1f331b437069ba6dffd4"
+    },
+    {
+      "path": "p4/openvta_p4/native_prefetch.py",
+      "bytes": 53242,
+      "sha256": "7784a2993c82b728cda38d9eea66f35e9b7c3da1759fb307c820a78d1db5711c"
+    },
+    {
+      "path": "p4/openvta_p4/recovery.py",
+      "bytes": 9909,
+      "sha256": "b0f677e6d5c8dcb07f294c4208f1a55bcab8fdeb1030c8c83d6dfc2996278f57"
+    },
+    {
+      "path": "p4/openvta_p4/runtime.py",
+      "bytes": 73487,
+      "sha256": "45fc8785551d4e8266ef400506b29a5b4540e85796ec90adadf76674be95b0ec"
+    },
+    {
+      "path": "p4/scripts/clock_sampler.py",
+      "bytes": 1910,
+      "sha256": "d04099814f03d50d562a77a4cb3e00bdbfdefaec7d22433ed59538c809122477"
+    },
+    {
+      "path": "p4/scripts/encode_prompts.py",
+      "bytes": 5682,
+      "sha256": "0f723b64d4bab8b981b5f3077f588e0d7917cd0d7db2ffdc3b5ee20d2569dd91"
+    },
+    {
+      "path": "p4/tests/test_p4_components.py",
+      "bytes": 27453,
+      "sha256": "341a304bc408801ff394c20e81edfeb9a415c45d3824e92869c8757bbb5ce671"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 933,
+      "sha256": "9dd7effec9c7f92687dff666201c43986fe769ab1b873ddfb28bbbc65c721475"
+    },
+    {
+      "path": "python/__init__.py",
+      "bytes": 711,
+      "sha256": "28df80105ec624c430dd6658efe2779ba31fc78ff7fc0b50de557119a4015418"
+    },
+    {
+      "path": "python/backends/__init__.py",
+      "bytes": 321,
+      "sha256": "526c5331b43deb48397034cb1fed823f674ff7ae7922110fde83abfc125ce524"
+    },
+    {
+      "path": "python/backends/torch_backend.py",
+      "bytes": 7373,
+      "sha256": "9d9aa3ff2d79d928cea4074e61c3f62f2d4ea3a15c507069ae2ec53b313a84d5"
+    },
+    {
+      "path": "python/benchmarks/__init__.py",
+      "bytes": 477,
+      "sha256": "e369a0db54d4667d833bb65bb544eb9d8cb022d03d8f71ed2f290278e7be2a87"
+    },
+    {
+      "path": "python/benchmarks/schema.py",
+      "bytes": 15512,
+      "sha256": "260220bd1bbb7bd2353853542ead29bac161cce2db0a4a0427ff3fd2f32126d2"
+    },
+    {
+      "path": "python/models/__init__.py",
+      "bytes": 991,
+      "sha256": "08a076f87d02824ee6b511abf47db947bfc5026c6c5b96412e510a7ade237baf"
+    },
+    {
+      "path": "python/models/base.py",
+      "bytes": 9100,
+      "sha256": "0c324ba0f6de42ade961046e2c18abeafc920aacfce304568bcdefd30868fc57"
+    },
+    {
+      "path": "python/models/catalog.py",
+      "bytes": 12141,
+      "sha256": "c17a0858811c38644ae2602d739988d5776532bb6475b77c5989b019679ad666"
+    },
+    {
+      "path": "README.md",
+      "bytes": 27423,
+      "sha256": "24848a34fae522813082e008e6fe86aa23047edff0e9559609a15c9a61550713"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "bytes": 25997,
+      "sha256": "4ee8bf094d80a4deca51e66bf80fbf247aedfa75b50a84de38053a09db1e325b"
+    },
+    {
+      "path": "release/RELEASE-NOTES.md",
+      "bytes": 7264,
+      "sha256": "530eb775b44444ec90de4c4eba4d2905f3346f66894905c7e7c55947640a0881"
+    },
+    {
+      "path": "scripts/check_environment.ps1",
+      "bytes": 1636,
+      "sha256": "76539ebab049fcb127eff50ea91263e57fb81c92e2ab6f6858f6843ba72ba3da"
+    },
+    {
+      "path": "scripts/check_environment.py",
+      "bytes": 5332,
+      "sha256": "2794fc65d547d1fe0281539d6328759c1b479db5e4a1641cb9e16c48fcaca6df"
+    },
+    {
+      "path": "scripts/prepare_prompts.ps1",
+      "bytes": 984,
+      "sha256": "3fa05949b087395fadbda883ef9fddfd9a6c04571887d9ad29990bc807fbfd89"
+    },
+    {
+      "path": "scripts/run_demo.ps1",
+      "bytes": 2862,
+      "sha256": "b05a5d2ac36ec0ef0f5a6e9ccc0a82d3142bf12d3a7b36236917f4eda8a89d09"
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "bytes": 7018,
+      "sha256": "62a8c94e8480f53a06a98bbafd7a335f5962241f5375fd998292004dce4cd5cd"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 9832,
+      "sha256": "01c7e233cbb0ad0e088d09a655bd1bf4250dc3a6d0a68bffab7fda57bb283a50"
+    },
+    {
+      "path": "tests/python/test_benchmark_schema.py",
+      "bytes": 26308,
+      "sha256": "cb501886f28a11cea19a169e47c93d1563551f21a5219d98cb9e2d9fcb6a48e0"
+    },
+    {
+      "path": "tests/python/test_hardware_probe.py",
+      "bytes": 12873,
+      "sha256": "9e85d0ff915fdaa5aa2211f0d22145d90d9af419a9c89db3673229bb4a743775"
+    },
+    {
+      "path": "tests/python/test_model_catalog.py",
+      "bytes": 17282,
+      "sha256": "6297e2f892323f1f95dfaf24a27df248ee3e3c4290d9dd9d517e5ab4360277a6"
+    },
+    {
+      "path": "tests/python/test_models_contract.py",
+      "bytes": 16150,
+      "sha256": "2430a82330a936b77a5ff9a06404b96bf6d8593ebce6a2d13a1d7eacfa917deb"
+    },
+    {
+      "path": "tests/python/test_native_abi.py",
+      "bytes": 8836,
+      "sha256": "4e3e1e17cee8dc5808879c77f0f94d924648c966b848563def2235618a58b8ad"
+    },
+    {
+      "path": "tests/python/test_runtime_config.py",
+      "bytes": 5098,
+      "sha256": "69567c24f675ee527848d48d82964cfb6591f6d87c59c9b6d868025bdfeced65"
+    },
+    {
+      "path": "tests/python/test_torch_backend.py",
+      "bytes": 9094,
+      "sha256": "fa49cde87cec1804059beae354dab58ad47ebd62a4380d7cb61b1fcbcd194a49"
+    },
+    {
+      "path": "tests/run_all.ps1",
+      "bytes": 9872,
+      "sha256": "80a57b81bc077da22326f49c38463d67ebf0d0488b2de7e8a2c8ed1912057845"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "bytes": 7888,
+      "sha256": "5c46bb3222c7721f22b16dbf155f6d734771529b893fdf667f1e1a0d31bfa679"
+    }
+  ]
+}

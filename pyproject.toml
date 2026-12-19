@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Lei Meng
+# OpenVTA P0 -- pytest configuration only.
+#
+# The Python packages live in the source tree under python/ and are imported
+# through pytest's pythonpath setting (or PYTHONPATH=python). P0 does not
+# install the project into any environment and declares no build dependencies.
+#
+# `-p no:cacheprovider` keeps test runs from writing a .pytest_cache directory
+# at the repository root. `--basetemp=build/pytest-tmp` keeps pytest's `tmp_path`
+# directories inside the project build tree: on this machine the default
+# %TEMP%\pytest-of-<user> directory is not accessible (ACL denied), which would
+# otherwise make every test using `tmp_path` error out before running.
+# Pytest removes and recreates the basetemp directory on each run.
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["python"]
+addopts = "-p no:cacheprovider --basetemp=build/pytest-tmp"

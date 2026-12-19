@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/openvta-core",
+    "crates/openvta-hardware",
+    "crates/openvta-memory",
+    "crates/openvta-scheduler",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[workspace.dependencies]
+openvta-hardware = { path = "crates/openvta-hardware" }
+openvta-memory = { path = "crates/openvta-memory" }
+openvta-scheduler = { path = "crates/openvta-scheduler" }

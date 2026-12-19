@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "rtx5050-8gb-p0-planning",
+  "status": "planning_only_not_applied_in_p0",
+  "target": {
+    "gpu": "NVIDIA GeForce RTX 5050",
+    "compute_capability": "12.0",
+    "reported_total_vram_mib": 8151,
+    "observed_free_vram_mib_at_audit": 5754,
+    "observed_used_vram_mib_at_audit": 2157,
+    "host_memory_bytes": 34138931200,
+    "host_memory_available_bytes_at_audit": 19132497920,
+    "cpu": "Intel(R) Core(TM) i5-14600KF",
+    "logical_cores": 20
+  },
+  "proposed_control_plane": {
+    "device": "cuda:0",
+    "offload_policy": "sequential_cpu_offload",
+    "device_reserve_bytes": 536870912,
+    "host_reserve_bytes": 2147483648,
+    "max_queue_depth": 1
+  },
+  "notes": [
+    "This file records a P1 hypothesis for the 8GB card. P0 RuntimeConfig does not load it automatically and no GPU execution path is implemented.",
+    "At capture the desktop used about 2.1 GiB and only about 5.6 GiB VRAM was free; reserve 512 MiB for transient overhead and re-measure after freeing non-essential GPU consumers.",
+    "sequential_cpu_offload is a conservative candidate because CogVideoX-2B's T5-XXL component alone is about 9.52 GB and LTX-Video 2B Distilled's checkpoint is 6.34 GB. Neither fits fully resident in the measured free VRAM.",
+    "The real policy and reserve must be chosen from P1 measurements (peak VRAM, H2D/D2H bandwidth, latency); group offload / pinned staging / prefetch may win after benchmarking.",
+    "max_queue_depth=1 deliberately avoids interleaving two models on an 8GB device in the first P1 milestone."
+  ],
+  "sources": [
+    "docs/evidence/system-audit.json",
+    "docs/technical-feasibility.md"
+  ]
+}

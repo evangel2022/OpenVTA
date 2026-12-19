@@ -1,0 +1,12 @@
+[package]
+license = "Apache-2.0"
+name = "openvta-scheduler"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "OpenVTA P0 single-threaded FIFO task scheduler"
+
+[lib]
+name = "openvta_scheduler"
+path = "src/lib.rs"

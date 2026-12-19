@@ -1,0 +1,18 @@
+OpenVTA
+Copyright 2026 Lei Meng
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+OpenVTA is an independent research project. It is not affiliated with,
+endorsed by, or sponsored by the CogVideoX, Zhipu AI, T5, PyTorch, NVIDIA,
+FFmpeg, imageio-ffmpeg or ModelScope projects.
+
+Third-party software, model weights and model-derived material are not
+relicensed by this project. Third-party dependencies are not bundled in this
+repository; see THIRD-PARTY-NOTICES.md for details. The CogVideoX-2B model is
+not included and is obtained separately by the user under the model's own
+license.
+
+This NOTICE is provided for attribution under Section 4(d) of the Apache
+License, Version 2.0. It does not modify the terms of the License.

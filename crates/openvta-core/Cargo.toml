@@ -1,0 +1,17 @@
+[package]
+license = "Apache-2.0"
+name = "openvta-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+description = "OpenVTA P0 model adapter contract, runtime control plane and benchmark schema"
+
+[lib]
+name = "openvta_core"
+path = "src/lib.rs"
+
+[dependencies]
+openvta-hardware = { workspace = true }
+openvta-memory = { workspace = true }
+openvta-scheduler = { workspace = true }

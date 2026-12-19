@@ -1,0 +1,5 @@
+# Enforce LF for text files on every platform so the release manifest/SHA-256
+# checks are byte-stable in GitHub Actions (Linux) and on Windows clones.
+* text=auto eol=lf
+*.png binary
+*.gif binary

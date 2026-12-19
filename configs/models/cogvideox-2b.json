@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "cogvideox-2b",
+  "family": "cogvideox",
+  "display_name": "CogVideoX-2B",
+  "upstream_repo": "zai-org/CogVideoX-2b",
+  "upstream_revision": "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",
+  "precision": "fp16",
+  "license": "Apache-2.0",
+  "license_url": "https://huggingface.co/zai-org/CogVideoX-2b/blob/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/README.md",
+  "p0_status": "descriptor_only",
+  "execution_implemented": false,
+  "official_status": "official_upstream; 8GB deployment requires experimental offload adaptation",
+  "constraints": {
+    "width": 720,
+    "height": 480,
+    "frame_count": 49,
+    "fps": 8,
+    "prompt_tokens_max": 226,
+    "example_inference_steps": 50,
+    "example_guidance_scale": 6.0,
+    "notes": "CogVideoX-2B official model card describes 720x480, 49 frames, 8 fps, about 6 seconds; official diffusers example uses 50 steps and guidance 6. Do not assume other resolutions."
+  },
+  "upstream_files_of_interest": [
+    {
+      "path": "transformer/diffusion_pytorch_model.safetensors",
+      "role": "DiT transformer",
+      "note": "Upstream metadata reported about 3.39 GB in F16."
+    },
+    {
+      "path": "vae/diffusion_pytorch_model.safetensors",
+      "role": "3D causal VAE",
+      "note": "Upstream metadata reported about 0.86 GB in F32."
+    },
+    {
+      "path": "text_encoder/model-00001-of-00002.safetensors + model-00002-of-00002.safetensors",
+      "role": "T5-XXL text encoder",
+      "note": "Upstream metadata reported about 9.52 GB in F16 across two shards; this component alone exceeds usable 8GB VRAM."
+    }
+  ],
+  "notes": [
+    "P0 status is descriptor-only. No weights were downloaded, loaded, or run.",
+    "FP16 is the official recommendation for CogVideoX-2B. BF16 and FP32 are listed as alternatives; FP8 requires newer GPU support and official examples mention H100+; INT4 is not supported.",
+    "Model CPU offload moves whole components to the GPU. The T5-XXL encoder is about 9.52 GB in F16, so model CPU offload alone cannot fit it into this 8GB card; sequential/group offload or keeping text encoding on CPU is required (experimental, must be measured in P1).",
+    "The official 'diffusers FP16 starting from 4GB' figure assumes all diffusers optimizations enabled (sequential CPU offload, VAE slicing/tiling) and the model card explicitly says this was not tested on devices other than NVIDIA A100/H100.",
+    "License: CogVideoX-2B model, Transformers module and VAE are Apache-2.0; do not confuse with CogVideoX-5B's custom license."
+  ],
+  "sources": [
+    "https://huggingface.co/zai-org/CogVideoX-2b/blob/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/README.md",
+    "https://github.com/THUDM/CogVideo",
+    "https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/cogvideox.md"
+  ]
+}

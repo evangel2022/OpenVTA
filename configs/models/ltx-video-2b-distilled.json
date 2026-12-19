@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "ltx-video-2b-distilled",
+  "family": "ltx_video",
+  "display_name": "LTX-Video 2B Distilled (v0.9.8)",
+  "upstream_repo": "Lightricks/LTX-Video",
+  "upstream_revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+  "precision": "bf16",
+  "license": "LTXV Open Weights License 0.X",
+  "license_url": "https://huggingface.co/Lightricks/LTX-Video/blob/8984fa25007f376c1a299016d0957a37a2f797bb/README.md",
+  "p0_status": "descriptor_only",
+  "execution_implemented": false,
+  "official_status": "official_upstream; 8GB deployment not validated in P0",
+  "constraints": {
+    "width_divisible_by": 32,
+    "height_divisible_by": 32,
+    "frame_count_form": "8N+1",
+    "max_frame_count": 257,
+    "recommended_width": 1216,
+    "recommended_height": 704,
+    "default_fps": 30,
+    "distilled_passes": "multi-scale: 7 timesteps first pass + 3 timesteps second pass",
+    "guidance_scale": 1.0,
+    "stg_scale": 0.0,
+    "requires_spatial_upscaler": true,
+    "notes": "Official v0.9.8 distilled uses 8N+1 frames, dimensions divisible by 32, default 1216x704 at 30 fps; best quality below 720x1280 and 257 frames. Distilled sampling does not use CFG/STG."
+  },
+  "upstream_files_of_interest": [
+    {
+      "path": "ltxv-2b-0.9.8-distilled.safetensors",
+      "role": "distilled transformer + VAE bundle",
+      "size_bytes": 6340744492,
+      "note": "BF16; upstream file metadata, not downloaded in P0. About 3.847 GB transformer + 2.494 GB VAE."
+    },
+    {
+      "path": "ltxv-2b-0.9.8-distilled-fp8.safetensors",
+      "role": "optional transformer-only FP8 variant",
+      "size_bytes": 4461695684,
+      "note": "Optional candidate; license and hardware support must be checked before use; not downloaded in P0."
+    },
+    {
+      "path": "ltxv-spatial-upscaler-0.9.8.safetensors",
+      "role": "required spatial upscaler for the official multi-scale distilled configuration",
+      "note": "About 505 MB; exact file size not downloaded/verified from bytes in P0."
+    }
+  ],
+  "notes": [
+    "P0 status is descriptor-only. No weights were downloaded, loaded, or run.",
+    "Pinned to the current official 2B distilled v0.9.8 baseline (not the older 0.9.6 public checkpoint). License is the LTXV Open Weights License 0.X (dated 2025-04-15): commercial terms and use restrictions apply; entities with annual revenue of at least USD 10M need a paid commercial license. Code is Apache-2.0, weights are not.",
+    "BF16 is the diffusers-recommended precision for transformer, VAE and text encoder. The combined distilled checkpoint is 6.34 GB, which is already close to / above the measured free VRAM budget (~5.6 GiB) before activations; an offload path is required for 8GB.",
+    "The official LTX-Video inference script has an offload_to_cpu switch that automatically enables below 30GB total GPU memory, but it first moves transformer+VAE+T5 to CUDA and only offloads between stages; on an 8GB card loading itself may OOM. A custom staged loader/offload path would be OpenVTA R&D, not a proven upstream feature for this card.",
+    "Direct diffusers from_single_file support for this exact v0.9.8 checkpoint and actual 8GB generation were not tested in P0."
+  ],
+  "sources": [
+    "https://huggingface.co/Lightricks/LTX-Video/blob/8984fa25007f376c1a299016d0957a37a2f797bb/README.md",
+    "https://github.com/Lightricks/LTX-Video",
+    "https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/ltx_video.md"
+  ]
+}

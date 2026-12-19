@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "note": "P4 multi-prompt quality matrix. prompt0 is the official P1/P2/P3 panda prompt; prompt1/prompt2 are original P4 prompts encoded with the same T5-XXL CPU FP16 pipeline-parity method as P2 v2 (no attention_mask, [negative, positive] order). All prompts are benign, non-personal, text-only.",
+  "prompts": [
+    {
+      "id": "p0",
+      "name": "panda-guitar-bamboo",
+      "file": "p1/configs/panda-prompt.txt",
+      "description": "Official P1/P2/P3 prompt: red-jacket panda playing acoustic guitar in a bamboo forest."
+    },
+    {
+      "id": "p1",
+      "name": "red-fox-snow-forest",
+      "file": "p4/configs/prompts/prompt1.txt",
+      "description": "A red fox running through a snowy pine forest at sunrise."
+    },
+    {
+      "id": "p2",
+      "name": "yellow-robot-sunflowers",
+      "file": "p4/configs/prompts/prompt2.txt",
+      "description": "A small yellow robot watering sunflowers on a rooftop garden."
+    }
+  ],
+  "seeds": [42, 123, 2025],
+  "matrix": {"steps": 20, "frames": 49, "width": 720, "height": 480, "guidance": 6.0, "fps": 8, "note": "Reduced-step quality matrix (20 steps) to control GPU time; disclosed and not mixed with 50-step benchmark statistics. A 10-step trial was overexposed and archived under p4/evidence/failed/quality-matrix-10step/ and is not used for quality conclusions. Seed 42/prompt0 is compared against 50-step runs only at the content/quality level, not hash-equal across different step counts."}
+}

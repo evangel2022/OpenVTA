@@ -1,0 +1,16 @@
+# Large / generated / environment files — never commit
+.venv/
+p1/models/
+p1/cache/
+p2/cache/
+p3/cache/
+p4/outputs/
+p4/evidence/
+build/
+target/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+node_modules/
+.git/

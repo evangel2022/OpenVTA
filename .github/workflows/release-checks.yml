@@ -1,0 +1,24 @@
+name: release-checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-release-checks:
+    name: public release checks (manifest / license / docs / hygiene)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify release manifest, Apache-2.0 license, links, images and SPDX
+        run: python scripts/verify_release.py
